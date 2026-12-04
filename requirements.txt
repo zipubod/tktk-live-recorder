@@ -1,0 +1,5 @@
+requests>=2.32,<3
+PyYAML>=6.0.1,<7
+yt-dlp>=2025.1.1          # fallback LIVE resolver (very actively maintained; keep it fresh)
+telethon>=1.36,<2         # only used when telegram.mode = mtproto (files up to ~2 GB)
+pytest>=8,<9              # tests only

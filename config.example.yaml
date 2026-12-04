@@ -1,0 +1,22 @@
+# Copy to config.yaml and commit it. NEVER put tokens in this file.
+# Secrets (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ...) live in GitHub Secrets.
+accounts:
+  - username: account1
+  - username: account2
+
+telegram:
+  chat_id: YOUR_TELEGRAM_CHAT_ID   # overridden by the TELEGRAM_CHAT_ID secret if set
+  mode: bot_api                    # bot_api (<= ~48 MB per file, auto-split) | mtproto (<= ~1.9 GB per file)
+  notify_start: true               # send a "recording started" message
+  notify_errors: true              # send a message when something fails
+  max_retries: 5
+
+recording:
+  quality: best                    # best | origin | hd | sd | ld ... (falls back to best if missing)
+  segment_duration: 3600           # seconds per recording segment
+  format: mp4                      # mp4 | mkv | ts
+  max_runtime: 20700               # seconds one runner records before handing over (5h45m; hard cap 5h50m)
+  poll_interval: 20                # seconds between "is it still live?" checks while reconnecting
+  offline_grace_checks: 3          # consecutive offline checks before the stream counts as ended
+  max_restarts: 5                  # consecutive ffmpeg runs that produce nothing before giving up
+  timezone: UTC                    # IANA name used in captions, e.g. Africa/Casablanca
